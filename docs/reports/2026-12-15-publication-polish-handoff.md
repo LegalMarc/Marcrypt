@@ -154,6 +154,24 @@ loudly instead of surprising the next person mid-run.
 
 ---
 
+## 3a. One open pull request, deliberately not merged
+
+PR #1, "security: add supply-chain / skill-scanning / no-force-push guardrails",
+opened 2026-10-12, is mergeable but was left alone. Three reasons:
+
+1. It adds the same 27-line policy block **verbatim to two files** (a new
+   `AGENTS.md` and `CLAUDE.md`). Two copies in one repository will drift.
+2. The content is general agent operating policy, not Marcrypt-specific.
+   Whether it belongs in this public product repository rather than alongside
+   the author's other agent configuration is a placement decision for the
+   owner, not a mechanical merge.
+3. Its CI is red purely because the branch predates the two CI fixes in this
+   pass. Rebasing it onto current `main` should turn it green, but rebasing a
+   pushed branch is exactly what that PR's own policy forbids without
+   interactive approval.
+
+Resolve the duplication and confirm the placement, then it is a clean merge.
+
 ## 4. Suggested next step
 
 Start with **#4 (drop pipeline)**. It is self-contained, needs no credentials,
