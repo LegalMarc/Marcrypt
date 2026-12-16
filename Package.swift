@@ -111,5 +111,6 @@ let package = Package(
             dependencies: ["MarcryptCore"],
             path: "Tests/MarcryptDecrypt"
         )
-    ]
+    ],
+    cxxLanguageStandard: .cxx17
 )
